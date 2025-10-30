@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso JavaScript - Componentes Web</title>
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --light-blue: #e6f2ff;
+            --medium-gray: #6c757d;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #dee2e6;
+            --code-bg: #e9ecef;
+            --dark-text: #343a40;
+            --accent-green: #28a745; /* Para estilos internos de ejemplo o feedback positivo */
+            --accent-yellow: #ffc107; /* Para slots destacados o advertencias sutiles */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-blue);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: var(--white); /* Título del header en blanco */
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        header p {
+            font-size: 1.1em;
+            margin-top: 0;
+            opacity: 0.9;
+        }
+
+        .container-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+        }
+
+        section {
+            margin-bottom: 35px;
+            border-left: 6px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 25px;
+            background-color: var(--light-gray);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+        h3 {
+            color: var(--medium-gray);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 500;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+
+        .resultado-box {
+            background-color: var(--code-bg);
+            border: 1px dashed var(--medium-gray);
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border-radius: 6px;
+            color: var(--dark-text);
+            overflow-x: auto;
+        }
+        code {
+            background-color: var(--code-bg);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            color: #2a64ad; /* Azul ligeramente más oscuro para código inline */
+        }
+
+        /* Estilos específicos para demostración de Shadow DOM */
+        #shadow-demo-container {
+            border: 2px solid var(--primary-blue);
+            padding: 15px;
+            margin-top: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+        }
+        .external-style {
+            color: var(--accent-green); /* Estilo externo, NO debería afectar a elementos dentro del Shadow DOM */
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* Estilo para los slots del Shadow DOM (ejemplo conceptual para el HTML) */
+        /* Nota: Estos estilos *solo* funcionarían si el ::slotted() se define dentro del Shadow DOM */
+        /* Para fines de demostración en la página principal, se pueden simular */
+        mi-contenedor-slot::part(title) { /* Si se usa part() */
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        mi-contenedor-slot::slotted(p) {
+            color: var(--primary-blue); /* Azul para el contenido <p> del slot */
+            font-weight: normal;
+        }
+        mi-contenedor-slot::slotted(span) {
+            background-color: var(--accent-yellow); /* Amarillo para el <span> del slot */
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--medium-gray);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Componentes Web - Prácticas JavaScript</h1>
+        <p>&lt;F12&gt; para ver la mayoría de los resultados en la consola.</p>
+    </header>
+
+    <div class="container-wrapper">
+        <section id="tema-6-1">
+            <h2>6.1 Desde la altura orbital</h2>
+            <p>Este tema introduce el concepto general de los Componentes Web, explicando por qué son útiles para crear elementos reutilizables y encapsulados.</p>
+            <div class="resultado-box">
+                <p>Ver la consola para la inicialización básica de un elemento personalizado.</p>
+            </div>
+        </section>
+
+        <section id="tema-6-2">
+            <h2>6.2 Elementos personalizados</h2>
+            <p>Aquí practicamos la creación de un elemento HTML personalizado utilizando la API <code>Custom Elements</code>.</p>
+            <h3>Elemento personalizado simple: <code>&lt;mi-saludo&gt;</code></h3>
+            <mi-saludo nombre="Mundo"></mi-saludo>
+            <div class="resultado-box">
+                <p>El saludo debe aparecer arriba. También revisa la consola para ver el ciclo de vida.</p>
+            </div>
+            <h3>Elemento personalizado con atributos: <code>&lt;mi-card&gt;</code></h3>
+            <mi-card titulo="Tarjeta de Prueba" contenido="Este es un contenido de ejemplo para la tarjeta."></mi-card>
+            <div class="resultado-box">
+                <p>Una tarjeta básica con título y contenido. Inspecta el elemento para ver su estructura.</p>
+            </div>
+        </section>
+
+        <section id="tema-6-3">
+            <h2>6.3 Shadow DOM</h2>
+            <p>Demostración de cómo adjuntar un Shadow DOM a un elemento y encapsular su estilo y estructura.</p>
+            <div id="shadow-host-ejemplo"></div>
+            <div class="resultado-box">
+                <p>El contenido "Hola desde Shadow DOM!" y el botón "Haz clic en Shadow!" deben aparecer arriba, aislados de los estilos externos.</p>
+                <p class="external-style">Este texto es un estilo externo que NO debería afectar al contenido dentro del Shadow DOM.</p>
+            </div>
+        </section>
+
+        <section id="tema-6-4">
+            <h2>6.4 Elemento template</h2>
+            <p>Uso de la etiqueta <code>&lt;template&gt;</code> para definir un fragmento de HTML que no se renderiza inicialmente, pero que puede ser clonado y reutilizado.</p>
+            <div id="template-ejemplo-container"></div>
+            <div class="resultado-box">
+                <p>El contenido del template ("Contenido desde el template!") debe ser insertado dinámicamente arriba.</p>
+            </div>
+        </section>
+
+        <section id="tema-6-5">
+            <h2>6.5 Shadow DOM slots, composición</h2>
+            <p>Demostración de cómo usar <code>&lt;slot&gt;</code> para permitir que el contenido externo sea "proyectado" dentro del Shadow DOM de un componente.</p>
+            <mi-contenedor-slot>
+                <h4 slot="titulo">Título de mi contenido</h4>
+                <p>Este es el contenido principal del slot.</p>
+                <p>Otro párrafo dentro del slot, sin un slot específico.</p>
+                <span slot="pie">Información adicional al pie.</span>
+            </mi-contenedor-slot>
+            <div class="resultado-box">
+                <p>Observa cómo el contenido que escribiste directamente dentro de <code>&lt;mi-contenedor-slot&gt;</code> se distribuye en los diferentes slots.</p>
+            </div>
+        </section>
+
+        <section id="tema-6-6">
+            <h2>6.6 Estilo Shadow DOM</h2>
+            <p>Exploración de cómo aplicar estilos dentro del Shadow DOM y cómo los estilos externos interactúan (o no) con él. Uso de la pseudo-clase <code>::slotted()</code>.</p>
+            <mi-estilo-shadow>
+                <p>Este párrafo tiene un estilo externo que no afectará.</p>
+                <span class="slotted-span">Este span sí será afectado por ::slotted() si el componente lo define.</span>
+            </mi-estilo-shadow>
+            <div class="resultado-box">
+                <p>El componente arriba tiene sus propios estilos encapsulados. Observa cómo <code>.slotted-span</code> se ve afectado por <code>::slotted()</code>.</p>
+                <p class="external-style">Este es un estilo externo y no debería afectar a los elementos dentro del Shadow DOM del componente.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Curso JavaScript - Componentes Web. Diseño mejorado por IA.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

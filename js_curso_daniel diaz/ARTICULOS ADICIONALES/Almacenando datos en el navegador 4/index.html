@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calidad del Curso & Almacenamiento de Datos</title>
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --light-blue: #e6f2ff;
+            --medium-gray: #6c757d;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #dee2e6;
+            --code-bg: #e9ecef;
+            --dark-text: #343a40;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--light-blue);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--medium-gray);
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-size: 1.4em;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+        }
+
+        .section-block {
+            margin-bottom: 35px;
+            border-left: 6px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 25px;
+            background-color: var(--light-gray);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-area {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 160px); /* Ajustado para dejar espacio a los botones */
+            padding: 10px 12px;
+            margin-right: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            font-size: 1em;
+            color: var(--dark-text);
+        }
+
+        button {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 8px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .result-area {
+            background-color: var(--code-bg);
+            border: 1px dashed var(--medium-gray);
+            padding: 12px;
+            margin-top: 15px;
+            min-height: 40px;
+            color: var(--dark-text);
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 18px;
+            border-left: 4px solid var(--primary-blue);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border-radius: 6px;
+            margin-top: 15px;
+            color: var(--dark-text);
+        }
+
+        code {
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            color: #2a64ad; /* Un azul un poco más oscuro para el código inline */
+        }
+
+        .f12-note {
+            text-align: center;
+            color: var(--medium-gray);
+            margin-bottom: 25px;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--medium-gray);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Calidad del Curso & Almacenamiento de Datos</h1>
+        <p class="f12-note">&lt;F12&gt; para ver la mayoría de los resultados en la consola.</p>
+    </header>
+
+    <div class="container">
+        <!-- Sección 3.1 Depuración en el navegador -->
+        <div class="section-block">
+            <h2>3.1 Depuración en el navegador</h2>
+            <div class="content-area">
+                <p>Aquí se mostrarán mensajes en la consola del navegador para depuración.</p>
+                <button onclick="runConsoleLogExample()">Ver en Consola (F12)</button>
+                <div class="result-area"></div>
+            </div>
+        </div>
+
+        <!-- Sección 3.2 Estilo de codificación -->
+        <div class="section-block">
+            <h2>3.2 Estilo de codificación</h2>
+            <div class="content-area">
+                <p>Ejemplo de código con buen estilo y formato.</p>
+                <pre><code>// Este es un ejemplo de código con buen estilo
+function calculateSum(a, b) {
+  const result = a + b;
+  return result;
+}
+const total = calculateSum(5, 10);
+console.log('El total es:', total);
+                </code></pre>
+            </div>
+        </div>
+
+        <!-- Sección 3.3 Comentarios -->
+        <div class="section-block">
+            <h2>3.3 Comentarios</h2>
+            <div class="content-area">
+                <p>Este tema se explica a través de los comentarios en el archivo 'main.js'.</p>
+                <p style="color: var(--medium-gray); font-weight: bold;">Revisa el archivo main.js para ver los ejemplos de comentarios.</p>
+            </div>
+        </div>
+
+        <!-- Sección 4.1 Cookies, document.cookie -->
+        <div class="section-block" id="topic-4-1">
+            <h2>4.1 Cookies, document.cookie</h2>
+            <div class="content-area">
+                <p>Aquí se mostrarán los ejemplos relacionados con Cookies.</p>
+                <button onclick="setCookieExample()">Establecer Cookie</button>
+                <button onclick="getCookieExample()">Obtener Cookie</button>
+                <button onclick="deleteCookieExample()">Eliminar Cookie</button>
+                <div id="cookies-output" class="result-area"></div>
+            </div>
+        </div>
+
+        <!-- Sección 4.2 LocalStorage, sessionStorage -->
+        <div class="section-block" id="topic-4-2">
+            <h2>4.2 LocalStorage, sessionStorage</h2>
+            <div class="content-area">
+                <p>Aquí se mostrarán los ejemplos de LocalStorage y SessionStorage.</p>
+                <h3>LocalStorage</h3>
+                <input type="text" id="localStorageInput" placeholder="Dato para LocalStorage">
+                <button onclick="setLocalStorageExample()">Guardar LocalStorage</button>
+                <button onclick="getLocalStorageExample()">Cargar LocalStorage</button>
+                <button onclick="removeLocalStorageExample()">Eliminar LocalStorage</button>
+                <div id="localStorage-output" class="result-area"></div>
+
+                <h3>SessionStorage</h3>
+                <input type="text" id="sessionStorageInput" placeholder="Dato para SessionStorage">
+                <button onclick="setSessionStorageExample()">Guardar SessionStorage</button>
+                <button onclick="getSessionStorageExample()">Cargar SessionStorage</button>
+                <button onclick="removeSessionStorageExample()">Eliminar SessionStorage</button>
+                <div id="sessionStorage-output" class="result-area"></div>
+            </div>
+        </div>
+
+        <!-- Sección 4.3 IndexedDB -->
+        <div class="section-block" id="topic-4-3">
+            <h2>4.3 IndexedDB</h2>
+            <div class="content-area">
+                <p>Aquí se mostrarán los ejemplos relacionados con IndexedDB.</p>
+                <input type="text" id="indexedDbKey" placeholder="Clave">
+                <input type="text" id="indexedDbValue" placeholder="Valor">
+                <button onclick="addIndexedDbData()">Guardar en IndexedDB</button>
+                <button onclick="getIndexedDbData()">Cargar de IndexedDB</button>
+                <button onclick="deleteIndexedDbData()">Eliminar de IndexedDB</button>
+                <div id="indexedDb-output" class="result-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Curso JavaScript.info - Calidad del Curso & Almacenamiento de Datos. Diseño mejorado por IA.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

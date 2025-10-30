@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prácticas JavaScript - DOM (Versión Serena)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8; /* Azul muy claro, casi blanco */
+            margin: 0;
+            padding: 20px;
+            color: #334e68; /* Gris azulado oscuro para el texto principal */
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            color: #2a639b; /* Azul medio para el título */
+            background-color: #ffffff;
+            border-bottom: 1px solid #d9e2ec;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        h2 {
+            color: #2a639b; /* Azul medio */
+            border-bottom: 2px solid #a8c1de; /* Azul claro para el borde */
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 500;
+        }
+        section {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            border-left: 6px solid #5b9bd5; /* Azul más intenso para el borde lateral */
+        }
+        .output-box {
+            background-color: #e6f0f7; /* Azul muy pálido para el fondo del output */
+            border: 1px solid #a8c1de; /* Azul claro para el borde */
+            border-radius: 5px;
+            padding: 18px;
+            margin-top: 15px;
+            min-height: 60px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #1f3751; /* Azul muy oscuro para el texto del output */
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #526c88; /* Gris azulado */
+            margin-top: 15px;
+            display: block; /* Para que ocupe su propia línea */
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid #d9e2ec;
+            color: #7a94b4; /* Azul grisáceo para el footer */
+            font-size: 0.9em;
+        }
+        /* Estilos adicionales para elementos específicos en secciones, si es necesario */
+        #coord-button {
+            background-color: #5b9bd5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        #coord-button:hover {
+            background-color: #4a8cd0;
+        }
+        #output-1-9 {
+            width: 250px;
+            height: 120px;
+            border: 2px solid #5b9bd5;
+            padding: 15px;
+            margin: 20px 0;
+            overflow: auto;
+            background-color: #f0f4f8; /* Fondo ligeramente diferente para el div con scroll */
+            color: #334e68;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Prácticas JavaScript: Modelo de Objetos del Documento</h1>
+        <span class="note">Abre la consola del navegador (F12) para ver más resultados y depuración.</span>
+    </header>
+
+    <main>
+        <section id="tema-1-1">
+            <h2>1.1 Entorno del navegador y especificaciones</h2>
+            <p>Comprendiendo dónde y cómo JavaScript interactúa con el navegador.</p>
+            <div class="output-box" id="output-1-1">
+                // La consola es tu mejor amiga aquí.
+            </div>
+        </section>
+
+        <section id="tema-1-2">
+            <h2>1.2 Árbol del Modelo de Objetos del Documento (DOM)</h2>
+            <p>El DOM es la representación de tu HTML como objetos en JavaScript.</p>
+            <div class="output-box" id="output-1-2">
+                Este es un elemento de ejemplo dentro del DOM.
+            </div>
+        </section>
+
+        <section id="tema-1-3">
+            <h2>1.3 Recorriendo el DOM</h2>
+            <p>Cómo navegar entre elementos padres, hijos y hermanos.</p>
+            <div class="output-box" id="output-1-3">
+                <p>Párrafo #1</p>
+                <p>Párrafo #2</p>
+            </div>
+        </section>
+
+        <section id="tema-1-4">
+            <h2>1.4 Buscando elementos: getElement*, querySelector*</h2>
+            <p>Encuentra elementos específicos en tu documento HTML.</p>
+            <div class="output-box" id="output-1-4">
+                <p class="search-item">Elemento por clase.</p>
+                <div id="unique-id-search">Elemento por ID.</div>
+            </div>
+        </section>
+
+        <section id="tema-1-5">
+            <h2>1.5 Propiedades del nodo: tipo, etiqueta y contenido</h2>
+            <p>Accede a la información fundamental de cualquier nodo del DOM.</p>
+            <div class="output-box" id="output-1-5">
+                <p id="node-properties-p">Este es un párrafo de ejemplo.</p>
+            </div>
+        </section>
+
+        <section id="tema-1-6">
+            <h2>1.6 Atributos y propiedades</h2>
+            <p>Entendiendo la diferencia entre los atributos HTML y las propiedades DOM.</p>
+            <div class="output-box" id="output-1-6">
+                <input type="text" id="myInput" value="Valor por defecto" data-info="Dato extra">
+            </div>
+        </section>
+
+        <section id="tema-1-7">
+            <h2>1.7 Modificando el documento</h2>
+            <p>Crea, añade, elimina o clona elementos dinámicamente.</p>
+            <div class="output-box" id="output-1-7">
+                <ul id="list-to-modify">
+                    <li>Elemento de lista inicial</li>
+                </ul>
+                <div id="new-elements-container"></div>
+            </div>
+        </section>
+
+        <section id="tema-1-8">
+            <h2>1.8 Estilos y clases</h2>
+            <p>Cambia el aspecto de tus elementos con CSS a través de JavaScript.</p>
+            <div class="output-box" id="output-1-8">
+                <p id="styled-paragraph" class="initial-class">Este texto cambiará de estilo.</p>
+            </div>
+        </section>
+
+        <section id="tema-1-9">
+            <h2>1.9 Tamaño de elementos y desplazamiento</h2>
+            <p>Obtén las dimensiones y la posición de los elementos en la página.</p>
+            <div class="output-box" id="output-1-9">
+                Div con contenido para demostrar scroll.
+                <br><br><br><br><br>
+                Más contenido.
+            </div>
+        </section>
+
+        <section id="tema-1-10">
+            <h2>1.10 Tamaño de ventana y desplazamiento</h2>
+            <p>Mide el viewport y controla el desplazamiento general de la página.</p>
+            <div class="output-box" id="output-1-10">
+                <p>Desplázate para ver los valores en consola.</p>
+            </div>
+        </section>
+
+        <section id="tema-1-11">
+            <h2>1.11 Coordenadas</h2>
+            <p>Conoce la posición exacta de cualquier elemento en la pantalla.</p>
+            <div class="output-box" id="output-1-11">
+                <button id="coord-button">Ver coordenadas</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Prácticas JavaScript - DOM | &copy; 2023</p>
+    </footer>
+
+    <!-- Aquí iría tu archivo main.js para la interactividad -->
+    <script src="main.js"></script>
+</body>
+</html>

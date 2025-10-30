@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prácticas JavaScript - Eventos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5; /* Gris claro de fondo */
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff; /* Blanco puro para el contenedor */
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            color: #2c3e50; /* Azul oscuro para el título principal */
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            font-weight: 600;
+        }
+        h2 {
+            background-color: #e3f2fd; /* Azul muy claro para los subtítulos */
+            color: #2980b9; /* Azul medio para el texto del subtítulo */
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 5px solid #3498db; /* Borde azul para destacar */
+        }
+        h3 {
+            color: #34495e; /* Gris azulado oscuro para sub-subtítulos */
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        .code-example {
+            background-color: #f4f7f6; /* Fondo gris muy claro para código */
+            border-left: 4px solid #5d6d7e; /* Borde gris oscuro */
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+            border-radius: 5px;
+            font-size: 0.95em;
+            color: #333;
+        }
+        .result-area {
+            border: 1px dashed #9bc3e2; /* Borde azul claro punteado */
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #eaf4fa; /* Fondo azul muy pálido para resultados */
+            min-height: 60px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            color: #2c3e50;
+        }
+        button {
+            background-color: #3498db; /* Azul vibrante para botones */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #2980b9; /* Azul más oscuro al pasar el ratón */
+        }
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 1em;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            padding: 10px 0;
+        }
+        li {
+            padding: 5px 0;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        li:hover {
+            background-color: #f0f2f5; /* Gris claro al pasar el ratón por la lista */
+        }
+        .event-log {
+            border: 1px solid #a7d9ed; /* Borde azul claro para el log */
+            background-color: #eaf4fa; /* Fondo azul muy pálido */
+            padding: 10px;
+            margin-top: 15px;
+            max-height: 250px;
+            overflow-y: auto;
+            border-radius: 5px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        .event-log div {
+            padding: 5px 0;
+            border-bottom: 1px dotted #cce7f5; /* Líneas punteadas más sutiles */
+        }
+        .event-log div:last-child {
+            border-bottom: none;
+        }
+        /* Estilos específicos para secciones */
+        section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee; /* Separador suave entre secciones */
+        }
+        section:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prácticas JavaScript - Gestión de Eventos</h1>
+        <p>Esta página te permitirá explorar diferentes aspectos de la gestión de eventos en JavaScript, desde la interacción básica hasta conceptos más avanzados como la propagación y la delegación.</p>
+        
+        <section id="tema-2-1">
+            <h2>2.1 Interacción Básica con Eventos</h2>
+            <p>Descubre cómo hacer que tu página web responda a las acciones del usuario. Presiona el botón a continuación para ver un cambio de texto.</p>
+            <button id="btnSaludar">Haz clic aquí</button>
+            <p class="result-area" id="resultado2-1">El texto cambiará después de hacer clic.</p>
+        </section>
+
+        <section id="tema-2-2">
+            <h2>2.2 Propagación de Eventos (Captura y Burbujeo)</h2>
+            <p>Comprende cómo los eventos viajan a través de los elementos anidados del DOM. Observa el orden de los mensajes en el registro de eventos al hacer clic en los recuadros o el botón.</p>
+            <div style="border: 1px solid #3498db; padding: 20px; background-color: #eaf4fa;" id="divAbuelo">
+                Elemento Abuelo
+                <div style="border: 1px solid #5d6d7e; padding: 15px; margin: 15px; background-color: #f4f7f6;" id="divPadre">
+                    Elemento Padre
+                    <button id="btnHijo" style="margin-top: 10px;">Elemento Hijo (Botón)</button>
+                </div>
+            </div>
+            <p style="margin-top: 20px;"><strong>Registro de Eventos:</strong></p>
+            <div class="event-log" id="eventLog2-2"></div>
+        </section>
+
+        <section id="tema-2-3">
+            <h2>2.3 Delegación de Eventos</h2>
+            <p>Aprende a gestionar eventos de múltiples elementos hijos de forma eficiente utilizando un solo escuchador en su contenedor padre. Haz clic en cualquier elemento de la lista.</p>
+            <ul id="listaDelegacion" style="border: 1px solid #aeb6bf; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                <li data-item="1">Elemento de lista número 1</li>
+                <li data-item="2">Elemento de lista número 2</li>
+                <li data-item="3">Elemento de lista número 3</li>
+                <li data-item="4">Elemento de lista número 4</li>
+            </ul>
+            <p class="result-area" id="resultado2-3">Selecciona un elemento de la lista.</p>
+        </section>
+
+        <section id="tema-2-4">
+            <h2>2.4 Prevención de Acciones Predeterminadas</h2>
+            <p>Controla el comportamiento por defecto del navegador para ciertos eventos, como el envío de formularios o la navegación de enlaces.</p>
+            <h3>Ejemplo 1: Formulario con prevención de envío</h3>
+            <form id="myForm" style="border: 1px solid #aeb6bf; padding: 20px; background-color: #f4f7f6; border-radius: 5px;">
+                <label for="nombre">Introduce tu nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                <button type="submit">Envia

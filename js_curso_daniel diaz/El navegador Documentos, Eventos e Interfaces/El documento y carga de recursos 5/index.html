@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso JavaScript.info - Carga de Recursos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* Gris muy claro */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50; /* Azul oscuro */
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 300;
+            font-size: 2.5em;
+        }
+        section {
+            background-color: #ffffff; /* Blanco puro */
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra más suave */
+            border: 1px solid #e0e6ed; /* Borde gris claro */
+        }
+        h2 {
+            color: #34495e; /* Azul grisáceo oscuro */
+            border-bottom: 1px solid #dbe3eb; /* Borde inferior más suave */
+            padding-bottom: 15px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 400;
+            font-size: 1.8em;
+        }
+        p {
+            margin-bottom: 12px;
+            color: #555;
+        }
+        .output, .console-output {
+            background-color: #eaf3f8; /* Azul claro para resultados */
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            border: 1px solid #c9e0ed; /* Borde azul claro */
+            font-family: 'Roboto Mono', 'Courier New', Courier, monospace; /* Fuente monoespaciada */
+            color: #2c3e50; /* Azul oscuro para el texto de salida */
+            overflow-x: auto; /* Para manejar texto largo */
+        }
+        .output strong {
+            color: #34495e; /* Un poco más oscuro para énfasis en el output */
+        }
+        .console-output {
+            border-left: 5px solid #3498db; /* Borde lateral azul para consola */
+            margin-top: 15px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #aebfcc; /* Borde gris azulado para imágenes */
+            border-radius: 4px;
+            display: block; /* Para que la imagen ocupe su propia línea */
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        .mensaje-info {
+            font-style: italic;
+            color: #777;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Carga de Recursos en JavaScript</h1>
+
+    <section id="tema-5-1">
+        <h2>5.1 Eventos del Ciclo de Vida del Documento: DOMContentLoaded, load, beforeunload, unload</h2>
+        <p>Aquí se demostrarán los principales eventos del ciclo de vida de una página web. Observa la consola al cargar la página, recargarla y al intentar cerrarla.</p>
+        <div class="output" id="output-5-1">
+            <p><strong>Estado de la página:</strong> <span id="page-status">Esperando eventos...</span></p>
+        </div>
+        <div class="console-output">
+            <p><strong>Revisa la consola (F12)</strong> para ver los mensajes de cuándo se disparan <code>DOMContentLoaded</code>, <code>load</code>, <code>beforeunload</code> y <code>unload</code>.</p>
+        </div>
+        <p class="mensaje-info">Los eventos <code>beforeunload</code> y <code>unload</code> pueden requerir interacción para ser vistos.</p>
+    </section>
+
+    <section id="tema-5-2">
+        <h2>5.2 Scripts: async y defer</h2>
+        <p>Esta sección explora cómo los atributos <code>async</code> y <code>defer</code> influyen en la carga y ejecución de los scripts externos. El orden de los mensajes en la consola es clave.</p>
+        <div class="output" id="output-5-2">
+            <p><strong>Orden de ejecución de scripts:</strong> Los mensajes se mostrarán en la consola.</p>
+        </div>
+        <div class="console-output">
+            <p><strong>Observa cuidadosamente el orden de los mensajes en la consola:</strong></p>
+            <ul>
+                <li>Script inline antes de defer/async</li>
+                <li>Script con <code>async</code> (puede ejecutarse en cualquier momento después de la descarga, antes de <code>DOMContentLoaded</code> o incluso después de <code>load</code> si la descarga es muy lenta).</li>
+                <li>Script con <code>defer</code> (se ejecuta en orden, justo antes de <code>DOMContentLoaded</code>).</li>
+            </ul>
+        </div>

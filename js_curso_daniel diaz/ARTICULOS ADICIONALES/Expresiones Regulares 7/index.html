@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso JavaScript - Expresiones Regulares</title>
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --light-blue: #e6f2ff;
+            --medium-gray: #6c757d;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #dee2e6;
+            --code-bg: #e9ecef;
+            --dark-text: #343a40;
+            --code-text-color: #2a64ad; /* Azul un poco más oscuro para texto de código */
+            --console-bg: #212529; /* Gris muy oscuro para simular consola */
+            --console-text: #f8f9fa; /* Texto claro para la consola */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-blue);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .container-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+        }
+
+        section {
+            margin-bottom: 35px;
+            border-left: 6px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 25px;
+            background-color: var(--light-gray);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--medium-gray);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .output-box {
+            background-color: var(--code-bg);
+            border: 1px dashed var(--medium-gray);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: var(--dark-text);
+            overflow-x: auto;
+        }
+
+        .code-example {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            color: var(--code-text-color);
+        }
+
+        .console-output {
+            background-color: var(--console-bg);
+            color: var(--console-text);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        strong {
+            color: var(--primary-blue); /* Hace los "strong" azules */
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--medium-gray);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Expresiones Regulares en JavaScript</h1>
+
+    <div class="container-wrapper">
+        <section id="tema-7-1">
+            <h2>7.1 Patrones y banderas (flags)</h2>
+            <p>Aquí se demostrará la creación de patrones de expresiones regulares y el uso de banderas como <code>i</code> (ignorancia de mayúsculas/minúsculas) y <code>g</code> (búsqueda global).</p>
+            <h3>Ejemplo:</h3>
+            <div class="code-example">
+                <code>
+                    const regex1 = /patron/i;<br>
+                    const str1 = "Este es un PATRON de prueba.";<br>
+                    const result1 = regex1.test(str1);
+                </code>
+            </div>
+            <h3>Salida:</h3>
+            <div class="output-box" id="output-7-1"></div>
+        </section>
+
+        <section id="tema-7-2">
+            <h2>7.2 Clases de caracteres</h2>
+            <p>Se explorarán las clases de caracteres comunes como <code>\d</code> (dígitos), <code>\s</code> (espacios) y <code>\w</code> (caracteres alfanuméricos).</p>
+            <h3>Ejemplo:</h3>
+            <div class="code-example">
+                <code>
+                    const regex2 = /\d\s\w/;<br>
+                    const str2 = "El número 1 es importante.";<br>
+                    const result2 = regex2.test(str2);
+                </code>
+            </div>
+            <h3>Salida:</h3>
+            <div class="output-box" id="output-7-2"></div>
+        </section>
+
+        <section id="tema-7-3">
+            <h2>7.3 Unicode: bandera "u" y clase \p{...}</h2>
+            <p>Demostración del uso de la bandera <code>u</code> para el soporte completo de Unicode y las propiedades Unicode <code>\p{...}</code> para buscar caracteres por categoría.</p>
+            <h3>Ejemplo:</h3>
+            <div class="code-example">
+                <code>
+                    const regex3 = /\p{Script=Cyrillic}/u;<br>
+                    const str3 = "Hola мир"; // 'мир' significa 'mundo' en cirílico<br>
+                    const result3 = regex3.test(str3);
+                </code>
+            </div>
+            <h3>Salida:</h3>
+            <div class="output-box" id="output-7-3"></div>
+        </section>
+
+        <section id="tema-7-4">
+            <h2>7.4 Anclas: inicio <code>^</code> y final <code>$</code> de cadena</h2>
+            <p>Uso de <code>^</code> para hacer coincidir el inicio de una cadena y <code>$</code> para el

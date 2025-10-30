@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Díaz - Explorando JavaScript: Ventanas y Marcos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5; /* Gris muy claro */
+            color: #333;
+            margin: 0;
+            padding: 25px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50; /* Azul oscuro */
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.8em;
+            letter-spacing: 1px;
+        }
+        .section-container {
+            background-color: #ffffff; /* Blanco puro */
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            padding: 30px;
+            border-left: 6px solid #3498db; /* Azul vibrante */
+        }
+        h2 {
+            color: #34495e; /* Azul grisáceo oscuro */
+            margin-top: 0;
+            border-bottom: 1px solid #dcdcdc; /* Gris claro */
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        .code-output {
+            background-color: #e8f0f7; /* Azul claro muy suave */
+            border: 1px solid #b0c4de; /* Azul grisáceo */
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre-wrap;
+            font-size: 0.95em;
+            color: #2f4f4f; /* Gris oscuro para el texto del código */
+        }
+        button {
+            background-color: #3498db; /* Azul vibrante */
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.05em;
+            margin-right: 12px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #2980b9; /* Azul más oscuro al pasar el ratón */
+            transform: translateY(-2px);
+        }
+        .console-output {
+            background-color: #2c3e50; /* Azul oscuro para la consola */
+            color: #2ecc71; /* Verde brillante para el texto de la consola */
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre-wrap;
+            min-height: 60px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Daniel Díaz: Explorando Ventanas y Marcos en JavaScript</h1>
+    <p style="text-align: center; color: #777;">Presiona &lt;F12&gt; para ver la consola y los resultados.</p>
+
+    <div id="tema-611" class="section-container">
+        <h2>Ventanas Emergentes y Métodos</h2>
+        <p>Aquí veremos cómo abrir y gestionar nuevas ventanas o pestañas, y cómo la función `window.open` nos ayuda a interactuar con ellas. ¡Prepárate para ver cómo Daniel controla el flujo!</p>
+        <button id="openNewWindowBtn">Abrir Nueva Ventana</button>
+        <button id="closeOpenedWindowBtn">Cerrar Ventana Abierta</button>
+        <div class="code-output" id="windowOpenOutput"></div>
+    </div>
+
+    <div id="tema-612" class="section-container">
+        <h2>Comunicación entre Ventanas</h2>
+        <p>En esta sección, Daniel aprenderá el arte de la comunicación entre diferentes ventanas del navegador usando `postMessage`. Asegúrate de que la ventana que abriste antes siga activa para que podamos conversar entre ellas.</p>
+        <button id="sendMessageToNewWindowBtn">Enviar Mensaje a Ventana</button>
+        <div class="code-output" id="windowMessageOutput"></div>
+        <h3>Mensajes Recibidos:</h3>
+        <div class="code-output" id="receivedMessagesOutput">Esperando mensajes de la ventana hija...</div>
+    </div>
+
+    <div id="tema-613" class="section-container">
+        <h2>Prevención de Clickjacking</h2>
+        <p>Como Daniel, me preocupo por la seguridad. Aquí se explicará el concepto de Clickjacking, una vulnerabilidad importante, y cómo podemos protegernos. No ejecutaremos un ataque real, pero simularemos y discutiremos la teoría en la consola del navegador.</p>
+        <p><strong>Nota importante de Daniel:</strong> Por razones de seguridad, solo exploraremos la teoría y las medidas preventivas. La práctica de ataques reales está fuera de nuestro alcance aquí.</p>
+        <button id="simulateClickjackingBtn">Simular Explicación de Clickjacking (Ver Consola)</button>
+        <div class="console-output" id="clickjackingConsoleOutput">Revisa la consola (F12) para una explicación detallada sobre seguridad.</div>
+    </div>
+
+    <!-- El archivo main.js debería contener la lógica JavaScript para los botones y la interacción entre ventanas -->
+    <script src="main.js"></script>
+</body>
+</html>
